@@ -51,7 +51,7 @@ CLR is .NET Framework, CoreCLR is .NET Core and Mono obviously Mono. "Package:" 
 
 You can determine which runtimes are enable by typing the `USharpRuntime` command. The same command is also used to switch the active runtime such as `USharpRuntime Mono`.
 
-_NOTE: Packaging will currently copy the runtime folders 2-3 times due to limitations in packaging. An unmodified Mono folder is around 400MB and and .NET Core is around 70MB. These folders can (and should) be trimmed down where appropriate which depends on your requirements. (It will first copy the runtime to `/YOUR_PROJECT/Binaries/`, then possibly a temporary directory use by the packaging process and then finally the target package directory.)_
+_NOTE: Packaging will currently copy the runtime folders 2-3 times due to limitations in packaging. An unmodified Mono folder is around 400MB and and .NET Core is around 70MB. These folders can (and should) be trimmed down where appropriate which depends on your requirements. (It will first copy the runtime to `/YOUR_PROJECT/Binaries/`, then possibly a temporary directory used by the packaging process and then finally the target package directory.)_
 
 # Source setup
 
