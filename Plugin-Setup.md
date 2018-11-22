@@ -12,7 +12,7 @@ If you want to run .NET Core you need to download the .NET Core _**3.0 preview b
 
 - Run `/USharp/Binaries/Managed/PluginInstaller/PluginInstaller.exe` (if you are on Mac / Linux you need to open a terminal in that directory and run `mono PluginInstaller.exe`)
 
-- In PluginInstaller type the `copyruntime all` command. This will copy Mono / .NET Core locally to the USharp folder. _If you are on Linux you need to also use the `buildcpp` command to build the C++ code._
+- In PluginInstaller type the `copyruntime all` command. This will copy Mono / .NET Core locally to the USharp folder. _If you are on Linux you also need to use the `buildcpp` command to build the C++ code._
 
 USharp should now be available to enable in the editor (Edit->Plugins->Programming->USharp)
 
