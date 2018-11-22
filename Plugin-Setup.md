@@ -1,5 +1,3 @@
-# Plugin Setup
-
 _This is a very rough guide. TODO: Improve_
 
 - Create a USharp folder under "C:/Program Files/Epic Games/UE_4.XX/Engine/Plugins/" (replace the "XX" with the engine version)
