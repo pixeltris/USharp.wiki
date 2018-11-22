@@ -1,49 +1,61 @@
-_This is a very rough guide. TODO: Improve_
+# NOTE: This guide depends on modifications to PluginInstaller.exe which have yet to be made.
 
-- Create a USharp folder under "C:/Program Files/Epic Games/UE_4.XX/Engine/Plugins/" (replace the "XX" with the engine version)
-- Copy all of the USharp files into that folder so that the USharp.uplugin file is inside the top level USharp folder
-- Compile "Managed/PluginInstaller/PluginInstaller.sln", run it and type "build" to build the C# / C++ projects. If the C# projects fail to compile manually compile them through "Managed/UnrealEngine.Runtime/UnrealEngine.Runtime.sln"
-- The USharp plugin should now be available in the editor Edit->Plugins->Programming->USharp
+# Prerequisites
 
-When you first open the editor with USharp enabled it should create a C# project under "YourProjectName/Managed/". Use this to write your C# game code (see the Test.cs file for rough samples of code).
+If you are on MacOS or Linux (or want to run Mono on Windows) you need to grab the latest version of x64 Mono from https://www.mono-project.com/download/stable/
 
-Use the "USharpGen modules" command to generate the wrapper code (which will give you access to AActor classes and others). This will briefly freeze the engine while it generates the files. Once it is complete check the console for the sln file path, compile it and reference the outputted assembly from your C# game project. Optionally
-you can compile the solution automatically by using the "USharpGen compile" command. If the command produces an error, try deleting the modules folder, regenerate the modules,
-and then compile manually.  
+If you want to run .NET Core you need to download the .NET Core _**3.0 preview build**_ from https://github.com/dotnet/core-sdk/blob/master/README.md#installers-and-binaries
 
-_Note: If your managed solution can't resolve UnrealRuntime/UnrealEngine references_
-- If you change the name of your project, or move around your usharp plugin folder or project folder, please follow these steps.
-- Delete the ".usharpGenerated" and "USharp.ProjectGeneratedVariables.props" files from your project managed folder.
-- Open Up Your Project and Your References Should Be Regenerated.
-- Regenerate the modules if your UnrealEngine reference still can't be resolved.
+# Prebuilt binaries setup
 
-# Optional Mono / .NET Core Setup
+- Download a USharp release build ([windows](https://github.com/pixeltris/USharp/releases/download/UE_4.21/UE_4.21-Windows.x64.zip)) ([mac](https://github.com/pixeltris/USharp/releases/download/UE_4.21/UE_4.21-Mac.zip)) ([linux](https://github.com/pixeltris/USharp/releases/download/UE_4.21/UE_4.21-Linux.zip)) and move the USharp folder from within the zip into your engine plugins folder `/Epic Games/UE_4.21/Engine/Plugins/` _**(it's important that the folder is named "USharp" and the .uplugin file is directly within that folder)**_
 
-_Mono And .NET Core may not work as intended._
+- Run `/USharp/Binaries/Managed/PluginInstaller/PluginInstaller.exe` (if you are on Mac / Linux you need to open a terminal in that directory and run `mono PluginInstaller.exe`)
 
-### Mono Setup
-_Assuming your working from a Windows PC._
-- Download and install the latest version of Mono using the 64bit installer.
-- You should have a Mono folder wherever you installed it ("C:/Program Files/Mono" by default) 
-- Create A New Folder Called 'Mono' Inside Your "USharp/Binaries" Path.
-- Copy Over The 'etc' and 'lib' folders, as well as the 'mono-2.0-sgen.dll' from the 'bin' folder over to the "USharp/Binaries/Mono" folder
-- Inside the "USharp/Binaries/Managed" Folder, Create a text file called 'DotNetRuntime.txt' if it doesn't already exist.
-- Open it up, type 'Mono', and save.
-- You can switch back to .NET Framework by replacing the text with 'CLR' (or use both and switch between them with the USharpRuntime command within the editor).
+- In PluginInstaller type the `copyruntime all` command. This will copy Mono / .NET Core locally to the USharp folder. _If you are on Linux you need to also use the `buildcpp` command to build the C++ code._
 
-### .NET Core Setup
-_Assuming your working from a Windows PC._
-- Download and install the 3.0 .NET Core Nightly Build SDK By Going To The Official DotNet Core Github Page
-- Go To (https://github.com/dotnet/core), Click On The 'NET Core daily builds', and Download the .NET Core 3.0 SDK [(direct link)](https://dotnetcli.blob.core.windows.net/dotnet/Sdk/master/dotnet-sdk-latest-win-x64.exe)
-- You should have a dotnet folder whereever you installed it ("C:/Program Files/dotnet" by default)
-- Create A New Folder Called 'CoreCLR' Inside Your "USharp/Binaries" Path.
-- Open up the folder for the latest 3.0 sdk inside "dotnet/sdk/3.0.X"
-- Copy Over All The Files INSIDE this folder into the 'CoreCLR' folder you just created.
-- Inside the "USharp/Binaries/Managed" Folder, Create a text file called 'DotNetRuntime.txt' if it doesn't already exist.
-- Open it up, type 'CoreCLR', and save.
-- You can switch back to .NET Framework by replacing the text with 'CLR' (or use both and switch between them with the USharpRuntime command within the editor).
+USharp should now be available to enable in the editor (Edit->Plugins->Programming->USharp)
 
-### Setting Up Mono/.NET Core For Packaging
-- For packaging you will need to modify the DotNetRuntime.txt file to include the runtimes you want to target. Add a line 'Package:CoreCLR' or 'Package:Mono' depending on which runtime you want to target.
-- _If the DotNetRuntime.txt file doesn't exist in the "Binaries/Managed" Folder, none of the runtime folders will be copied over._
-- If DotNetRuntime.txt contains more than one runtime: 'Package:CoreCLR' and 'Package:Mono', they'll both be copied over. This can make your package larger than you desire._
+# Generating C# wrapper code
+
+To access native types (AActor, APawn, UActorComponent, etc) you need to generate C# wrapper code
+
+- In the editor open the output log (Window->Developer Tools->Output Log). At the bottom of the output log there should be a text box to enter commands
+- Type `USharpGen modules` this will freeze the engine for a short period of time while it generates code
+- If the code generates successfully you can then compile it with the command `USharpGen compile`. If it fails to compile navigate to the .sln file it prints out and compile it manually (via msbuild or your favorite C# IDE)
+
+_If the above steps stop working after updating USharp delete the Modules folder at `/USharp/Binaries/Managed/Modules/` and try again._
+
+# Writing C# game code
+
+When you first opened the editor with USharp enabled it should have created a C# project under `/YOUR_PROJECT/Managed/`. Use this to write your C# game code (see the Test.cs file for rough samples of code).
+
+_If your managed solution can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references:_
+- Manually add a reference to `/USharp/Binaries/Managed/Modules/bin/Debug/UnrealEngine.dll` and `/USharp/Binaries/Managed/UnrealEngine.Runtime.dll`
+- If it's still broken close the editor then delete `.usharpGenerated` and `USharp.ProjectGeneratedVariables.props` files from your project "Managed" folder. When you next open your project in Unreal Engine the references should be updated
+- If it's still broken regenerate the modules using the [USharpGen command](https://github.com/pixeltris/USharp/wiki/Plugin-Setup/#generating-c-wrapper-code)
+
+# Packaging and enabling multiple .NET runtimes
+
+Multiple .NET runtimes can be enabled at the same time (.NET Framework, .NET Core, Mono) and you can switch between them in the editor. This allows for rich debugging between C# / C++ with .NET Core or .NET Framework whilst still being able to use Mono without having to reopen the editor.
+
+`/USharp/Binaries/Managed/DotNetRuntime.txt` is used to determine which runtimes to initialize when USharp first loads. The following are valid entries (one per line, no additional text per line):
+
+- CLR
+- CoreCLR
+- Mono
+- Package:CoreCLR
+- Package:Mono
+
+CLR is .NET Framework, CoreCLR is .NET Core and Mono obviously Mono. "Package:" means that the given runtime will be packaged when you are packaging your game (only valid for Mono / CoreCLR).
+
+You can determine which runtimes are enable by typing the `USharpRuntime` command. The same command is also used to switch the active runtime such as `USharpRuntime Mono`.
+
+_NOTE: Packaging will currently copy the runtime folders 2-3 times due to limitations in packaging. An unmodified Mono folder is around 400MB and and .NET Core is around 70MB. These folders can (and should) be trimmed down where appropriate which depends on your requirements. (It will first copy the runtime to `/YOUR_PROJECT/Binaries/`, then possibly a temporary directory use by the packaging process and then finally the target package directory.)_
+
+# Source setup
+
+The setup from source has a couple of additional steps:
+- Compile `/USharp/Managed/PluginInstaller/PluginInstaller.sln` and `/USharp/Managed/UnrealEngine.Runtime/UnrealEngine.Runtime.sln`
+- Run `/USharp/Binaries/Managed/PluginInstaller/PluginInstaller.exe` (this must be run via `mono` on Mac / Linux) and then type the `buildcpp` command
+- Continue the guide from the `copyruntime` step
