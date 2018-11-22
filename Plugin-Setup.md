@@ -21,7 +21,7 @@ USharp should now be available to enable in the editor (Edit->Plugins->Programmi
 To access native types (AActor, APawn, UActorComponent, etc) you need to generate C# wrapper code
 
 - In the editor open the output log (Window->Developer Tools->Output Log). At the bottom of the output log there should be a text box to enter commands
-- Type `USharpGen modules` this will freeze the engine for a short period of time while it generates code
+- Use the `USharpGen modules` command. This will freeze the engine for a short period of time while it generates code
 - If the code generates successfully you can then compile it with the command `USharpGen compile`. If it fails to compile navigate to the .sln file it prints out and compile it manually (via msbuild or your favorite C# IDE)
 
 _If the above steps stop working after updating USharp delete the Modules folder at `/USharp/Binaries/Managed/Modules/` and try again._
@@ -30,7 +30,7 @@ _If the above steps stop working after updating USharp delete the Modules folder
 
 When you first opened the editor with USharp enabled it should have created a C# project under `/YOUR_PROJECT/Managed/`. Use this to write your C# game code (see the Test.cs file for rough samples of code).
 
-_If your managed solution can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references:_
+_If your C# project can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references:_
 - Manually add a reference to `/USharp/Binaries/Managed/Modules/bin/Debug/UnrealEngine.dll` and `/USharp/Binaries/Managed/UnrealEngine.Runtime.dll`
 - If it's still broken close the editor then delete `.usharpGenerated` and `USharp.ProjectGeneratedVariables.props` files from your project "Managed" folder. When you next open your project in Unreal Engine the references should be updated
 - If it's still broken regenerate the modules using the [USharpGen command](https://github.com/pixeltris/USharp/wiki/Plugin-Setup/#generating-c-wrapper-code)
