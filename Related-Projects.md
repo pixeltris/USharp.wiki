@@ -1,0 +1,24 @@
+## C#
+- https://mono-ue.github.io/
+- https://github.com/mrkriv/UnrealDotNet
+- https://github.com/xiongfang/UnrealCS
+- https://github.com/enlight/klawr
+
+## Lua
+- https://github.com/Tencent/sluaunreal
+- https://github.com/asqbtcupid/unreal.lua
+- https://github.com/jashking/Liblua
+- https://github.com/facebook/UETorch
+
+## JavaScript
+- https://github.com/ncsoft/Unreal.js/
+
+## Python
+- https://github.com/20tab/UnrealEnginePython
+- [Unreal's official Python support (editor only)](https://docs.unrealengine.com/en-US/Editor/Scripting-and-Automating-the-Editor/Scripting-the-Editor-using-Python)
+
+## SkookumScript
+- https://github.com/AgogLabs/SkookumScript-UnrealEngine
+
+## Haxe
+- https://github.com/proletariatgames/unreal.hx
