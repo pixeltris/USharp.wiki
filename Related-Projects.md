@@ -1,4 +1,4 @@
-A curated list of scripting languages for UE4. If there are any others please let me know and I will update the list.
+A curated list of programming languages for UE4. If there are any others please let me know and I will update the list.
 
 ## C#
 - https://mono-ue.github.io/
