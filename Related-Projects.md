@@ -27,3 +27,6 @@ A curated list of programming languages for UE4. If there are any others please 
 
 ## Kotlin
 - https://github.com/hiperbou/kotlin-unreal
+
+## Nim
+- https://github.com/pragmagic/nimue4
