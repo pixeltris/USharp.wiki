@@ -41,7 +41,7 @@ _If your C# project can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll re
 
 Multiple .NET runtimes can be enabled at the same time (.NET Framework, .NET Core, Mono) and you can switch between them in the editor. This allows for rich debugging between C# / C++ with .NET Core or .NET Framework whilst still being able to use Mono without having to reopen the editor.
 
-`/USharp/Binaries/Managed/DotNetRuntime.txt` is used to determine which runtimes to initialize when USharp first loads. The following are valid entries (one per line, no additional text per line):
+`/USharp/Binaries/Managed/Runtimes/DotNetRuntime.txt` is used to determine which runtimes to initialize when USharp first loads. The following are valid entries (one per line, no additional text per line):
 
 - CLR
 - CoreCLR
