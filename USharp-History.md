@@ -2,19 +2,19 @@ _This is unimportant but someone may find it interesting_
 
 The USharp github repo was created on 28 Sep 2018. I have worked on a few C# related UE4 projects (on / off) prior to USharp which have existed in various forms.
 
-### CSharpPlugin
+## CSharpPlugin
 
 Created Oct 3 2014. This project was somewhat similar to USharp but it only exposed a small subset of UObject related functions and didn't have a functional code generator. It was useful for accessing the UObject reflection system but not a lot beyond that.
 
 [CSharpPlugin.zip](https://github.com/pixeltris/USharp/files/2642158/CSharpPlugin.zip)
 
-### NativeSharp
+## NativeSharp
 
 Created Oct 6 2014. This was an attempt to create a C++ parser good enough to parse UE4 header files. I forget what the original goal of NativeSharp was but I imagine it was something like SWIG. The parser wasn't very good and at some point I stopped working on it after realising it wasn't really feasible to wrap most classes/structs in the way I intended.
 
 [NativeSharp.zip](https://github.com/pixeltris/USharp/files/2642159/NativeSharp.zip)
 
-### BlueSharp
+## BlueSharp
 
 Created ??? (2016/2017?). I'm not sure when I made this project (I moved the files around and the dates got trashed). This project was going to use Roslyn to parse C# and generate blueprint node graphs.
 - I spent some time creating a parser for the text version of node graphs but realised there were various limitations when working with node graphs in a text based form.
@@ -24,7 +24,7 @@ Created ??? (2016/2017?). I'm not sure when I made this project (I moved the fil
 
 [BlueSharp.zip](https://github.com/pixeltris/USharp/files/2642162/BlueSharp.zip)
 
-### USharp
+## USharp
 
 Created ???. I renamed CSharpPlugin to USharp at some point between 2014 and 2016. I have a UE 4.12 version of USharp which means USharp existed around June 2016 - Sept 2016 (at least). I remember porting the code generator over to C# shortly after I finished the C++ code generator in BlueSharp (the 4.12 version has the C# code generator) so 4.12 is probably roughly around when I stopped working on BlueSharp and started working on USharp.
 - I worked on USharp on / off for a while, adding features like AssemblyRewriter (based on MonoUE's AssemblyRewriter)
