@@ -30,11 +30,10 @@ _If the above steps stop working after updating USharp delete the Modules folder
 
 # Writing C# game code
 
-When you first opened the editor with USharp enabled it should have created a C# project under `/YOUR_PROJECT/Managed/`. Use this to write your C# game code (see the Test.cs file for rough samples of code).
+When you first opened the editor with USharp enabled it should have created a C# project under `/YOUR_PROJECT/Managed/`. Use this to write your C# game code.
 
 _If your C# project can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references:_
 - Manually add a reference to `/USharp/Binaries/Managed/Modules/bin/Debug/UnrealEngine.dll` and `/USharp/Binaries/Managed/UnrealEngine.Runtime.dll`
-- If it's still broken close the editor then delete `.usharpGenerated` and `USharp.ProjectGeneratedVariables.props` files from your project "Managed" folder. When you next open your project in Unreal Engine the references should be updated
 - If it's still broken regenerate the modules using the [USharpGen command](https://github.com/pixeltris/USharp/wiki/Plugin-Setup/#generating-c-wrapper-code)
 
 # Packaging and enabling multiple .NET runtimes
