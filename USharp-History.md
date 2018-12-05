@@ -27,7 +27,7 @@ Created ??? (2016/2017?). I'm not sure when I made this project (I moved the fil
 ## USharp
 
 Created ???. I renamed CSharpPlugin to USharp at some point between 2014 and 2016. I have a UE 4.12 version of USharp which means USharp existed around June 2016 - Sept 2016 (at least). I remember porting the code generator over to C# shortly after I finished the C++ code generator in BlueSharp (the 4.12 version has the C# code generator) so 4.12 is probably roughly around when I stopped working on BlueSharp and started working on USharp.
-- I worked on USharp on / off for a while, adding features like AssemblyRewriter (based on MonoUE's AssemblyRewriter)
+- I worked on USharp on / off for a while, adding features like AssemblyRewriter (based on MonoUE's MonoAssemblyProcess tool)
 - Somewhen late 2017 I had AssemblyRewriter working and code set up so that I could expose C# types to unreal
 - Somewhen early 2018 I worked on hotreload (this ended up taking quite some time as I tried getting hotreload to play nicely with blueprints. I ended up switching between using UClass / UBlueprintGeneratedClass a couple of times and eventually settled with UClass due to limitations in UBlueprintGeneratedClass). Originally it was going to be designed so that C# could inherit from Blueprint which could inherit from C# and so on, but after moving away from UBlueprintGeneratedClass that is no longer possible.
 - I stopped working on USharp for whatever reason on May 22 2018 and didn't touch it again until Sep 27 2018.
