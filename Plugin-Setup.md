@@ -10,31 +10,26 @@ If you want to run .NET Core you need to download the .NET Core _**3.0 preview b
 
 # Compiling USharp
 
-- Download the [USharp source](https://github.com/pixeltris/USharp/archive/master.zip) and copy the contents of the zip into into your engine plugins folder `/Epic Games/UE_4.21/Engine/Plugins/` make sure that the folder is called USharp (not USharp-master) _**(it's important that the folder is named "USharp" and the .uplugin file is directly within that folder)**_
+- Download the [USharp source](https://github.com/pixeltris/USharp/archive/master.zip) and copy the contents of the zip into into your engine plugins folder `/Epic Games/UE_4.22/Engine/Plugins/` make sure that the folder is called USharp (not USharp-master) _**(it's important that the folder is named "USharp" and the .uplugin file is directly within that folder)**_
 - Compile `/USharp/Managed/PluginInstaller/PluginInstaller.sln` and `/USharp/Managed/UnrealEngine.Runtime/UnrealEngine.Runtime.sln`. If you are on MacOS or Linux you can do this using the "msbuild" command in a terminal
 - Run `/USharp/Binaries/Managed/PluginInstaller/PluginInstaller.exe` (this must be run via `mono` on MacOS / Linux)
 - In PluginInstaller type the `buildcpp` command to compile the C++ code
-- In PluginInstaller type the `copyruntime all` command (this is optional on Windows). This will copy Mono / .NET Core locally to the USharp folder.
+- _(Optional on Windows)_ In PluginInstaller type the `copyruntime all` command. This will copy Mono / .NET Core locally to the USharp folder.
 
-USharp should now be available to enable in the editor (Edit->Plugins->Programming->USharp)
+# Creating a C# project
 
-# Generating C# wrapper code
+- Open the "New Project" window in Unreal Engine. There should be a "C#" tab with templates you can use to create a new C# project.
+- **The "Puzzle" template is a good starting point as it [has examples of code for AActor, ACharacter, AGameMode](https://github.com/pixeltris/USharp/blob/master/Templates/TP_Puzzle/Managed/TP_Puzzle.Managed)**
+- When you first create a C# project you will be prompted with a dialog to generate C# engine wrapper code and compile you C# game code. It's important to press "Yes" on these dialogs.
+- C# game code is located under `/PROJECT_NAME/Managed/`
 
-To access native types (AActor, APawn, UActorComponent, etc) you need to generate C# wrapper code
+You can now start writing C#! Currently there isn't much documentation but look at the [templates](https://github.com/pixeltris/USharp/blob/master/Templates) for examples of code.
 
-- In the editor open the output log (Window->Developer Tools->Output Log). At the bottom of the output log there should be a text box to enter commands
-- Use the `USharpGen modules` command. This will freeze the engine for a short period of time while it generates code
-- If the code generates successfully you can then compile it with the command `USharpGen compile`. If it fails to compile navigate to the .sln file it prints out and compile it manually (via msbuild or your favorite C# IDE)
+# Troubleshooting
 
-_If the above steps stop working after updating USharp delete the Modules folder at `/USharp/Binaries/Managed/Modules/` and try again._
-
-# Writing C# game code
-
-When you first opened the editor with USharp enabled it should have created a C# project under `/YOUR_PROJECT/Managed/`. Use this to write your C# game code.
-
-_If your C# project can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references:_
-- Manually add a reference to `/USharp/Binaries/Managed/Modules/bin/Debug/UnrealEngine.dll` and `/USharp/Binaries/Managed/UnrealEngine.Runtime.dll`
-- If it's still broken regenerate the modules using the [USharpGen command](https://github.com/pixeltris/USharp/wiki/Plugin-Setup/#generating-c-wrapper-code)
+- If the "C#" tab doesn't exist in the "New Project" window; USharp wasn't compiled properly or isn't an enabled plugin.
+- If you need to regenerate C# engine wrapper code you can do so using the `USharpGen modules` command followed by `USharpGen compile` (in Unreal's command box available from `Window->Developer Tools->Output Log`). _NOTE: Requires a USharp project to be loaded to use the commands._
+- If your C# project can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references; manually add a reference to `/USharp/Binaries/Managed/Modules/bin/Debug/UnrealEngine.dll` and `/USharp/Binaries/Managed/UnrealEngine.Runtime.dll` (you may need to also try regenerating C# engine wrapper code).
 
 # Packaging and enabling multiple .NET runtimes
 
@@ -50,6 +45,6 @@ Multiple .NET runtimes can be enabled at the same time (.NET Framework, .NET Cor
 
 CLR is .NET Framework, CoreCLR is .NET Core and Mono obviously Mono. "Package:" means that the given runtime will be packaged when you are packaging your game (only valid for Mono / CoreCLR).
 
-You can determine which runtimes are enabled by typing the `USharpRuntime` command. The same command is also used to switch the active runtime such as `USharpRuntime Mono`.
+You can determine which runtimes are enabled by typing the `USharpRuntime` command. The same command is also used to switch the active runtime such as `USharpRuntime Mono`. You can also force a hotreload via `USharpRuntime reload`.
 
 _NOTE: Packaging will currently copy the runtime folders 2-3 times due to limitations in packaging. An unmodified Mono folder is around 400MB and and .NET Core is around 70MB. These folders can (and should) be trimmed down where appropriate which depends on your requirements. (It will first copy the runtime to `/YOUR_PROJECT/Binaries/`, then possibly a temporary directory used by the packaging process and then finally the target package directory.)_
