@@ -20,7 +20,7 @@ If you want to run .NET Core you need to download the .NET Core _**3.0 preview b
 
 - Open the "New Project" window in Unreal Engine. There should be a "C#" tab with templates you can use to create a new C# project.
 - **The "Puzzle" template is a good starting point as it [has examples of code for AActor, ACharacter, AGameMode](https://github.com/pixeltris/USharp/blob/master/Templates/TP_Puzzle/Managed/TP_Puzzle.Managed)**
-- When you first create a C# project you will be prompted with dialogs to generate C# engine wrapper code and compile your C# game code. It's important to press "Yes" on these dialogs.
+- When you first create a C# project you will be prompted with dialogs to generate C# engine wrapper code and compile your C# game code. It's important to press "Yes".
 - C# game code is located under `/PROJECT_NAME/Managed/`
 
 You can now start writing C#! Currently there isn't much documentation but look at the [templates](https://github.com/pixeltris/USharp/blob/master/Templates) for examples of code.
