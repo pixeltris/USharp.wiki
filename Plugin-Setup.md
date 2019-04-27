@@ -1,6 +1,6 @@
 # Prerequisites
 
-If you are on Windows you need to install Visual Studio 2017 with the latest version of the .NET and C++ tools
+If you are on Windows you need to install Visual Studio 2019 with the latest version of the .NET and C++ tools
 
 If you are MacOS you need to install Xcode
 
