@@ -1,19 +1,23 @@
 A curated list of programming languages for UE4. If there are any others please let me know and I will update the list.
 
 ## C#
-- https://mono-ue.github.io/
+- https://mono-ue.github.io
 - https://github.com/mrkriv/UnrealDotNet
 - https://github.com/xiongfang/UnrealCS
 - https://github.com/enlight/klawr
 
 ## Lua
 - https://github.com/Tencent/sluaunreal
+- https://github.com/devcat-studio/SilvervineUE4Lua
+- https://github.com/jashking/Bluelua
+- https://github.com/rdeioris/LuaMachine
 - https://github.com/asqbtcupid/unreal.lua
-- https://github.com/jashking/Liblua
 - https://github.com/facebook/UETorch
+- https://github.com/fdcumt/UELuaPlugin
 
 ## JavaScript
-- https://github.com/ncsoft/Unreal.js/
+- https://github.com/ncsoft/Unreal.js
+- https://github.com/gamemake/JScriptPlugin
 
 ## TypeScript
 - https://github.com/mihe/tsu
