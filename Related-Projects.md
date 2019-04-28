@@ -22,6 +22,9 @@ A curated list of programming languages for UE4. If there are any others please 
 ## TypeScript
 - https://github.com/mihe/tsu
 
+## AngelScript
+- https://github.com/Hazelight/UnrealEngine-AngelScript (UE4 linked github required. See https://angelscript.hazelight.se/)
+
 ## Python
 - https://github.com/20tab/UnrealEnginePython
 - [Unreal's official Python support (editor only)](https://docs.unrealengine.com/en-US/Editor/Scripting-and-Automating-the-Editor/Scripting-the-Editor-using-Python)
