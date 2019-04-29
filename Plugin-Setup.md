@@ -28,6 +28,12 @@ If you want to run .NET Core you need to download the .NET Core _**3.0 preview b
 
 You can now start writing C#! Currently there isn't much documentation but look at the [templates](https://github.com/pixeltris/USharp/blob/master/Templates) for examples of code.
 
+# Adding C# to an existing project
+
+- In the editor open "Edit->Project Settings...". `USharp` should be listed on the left hand side (under `Plugins`). Enable it and then reopen your project.
+- When you next open your project, you will be prompted to generate C# game code from the blank template.
+- USharp should now be abled and you can find the C# game code under `/PROJECT_NAME/Managed/`
+
 # Troubleshooting
 
 - If the "C#" tab doesn't exist in the "New Project" window; USharp wasn't compiled properly or isn't an enabled plugin.
