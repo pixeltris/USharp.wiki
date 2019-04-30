@@ -18,6 +18,7 @@ A curated list of programming languages for UE4. If there are any others please 
 ## JavaScript
 - https://github.com/ncsoft/Unreal.js
 - https://github.com/gamemake/JScriptPlugin
+- https://github.com/BobGneu/Flathead
 
 ## TypeScript
 - https://github.com/mihe/tsu
