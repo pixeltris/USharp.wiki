@@ -5,6 +5,7 @@ A curated list of programming languages for UE4. If there are any others please 
 - https://github.com/mrkriv/UnrealDotNet
 - https://github.com/xiongfang/UnrealCS
 - https://github.com/enlight/klawr
+- https://github.com/UE4DotNet/Plugins
 
 ## Lua
 - https://github.com/Tencent/sluaunreal
