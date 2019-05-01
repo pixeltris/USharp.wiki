@@ -11,7 +11,7 @@ If you want to run .NET Core you need to download the .NET Core _**3.0 preview b
 # Compiling USharp
 
 - Download the [USharp source](https://github.com/pixeltris/USharp/archive/master.zip) and copy the contents of the zip into into your engine plugins folder `/Epic Games/UE_4.22/Engine/Plugins/` make sure that the folder is called USharp (not USharp-master) _**(it's important that the folder is named "USharp" and the .uplugin file is directly within that folder)**_
-- Compile `/USharp/Managed/PluginInstaller/PluginInstaller.sln` and . If you are on MacOS or Linux you can do this using the "msbuild" command in a terminal
+- Compile `/USharp/Managed/PluginInstaller/PluginInstaller.sln`. If you are on MacOS or Linux you can do this using the "msbuild" command in a terminal
 - Run `/USharp/Binaries/Managed/PluginInstaller/PluginInstaller.exe` (this must be run via `mono` on MacOS / Linux)
 - In PluginInstaller type the `buildcpp` command to compile the C++ code
 - In PluginInstaller type the `buildcs` command to compile the C# code**
