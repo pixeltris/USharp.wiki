@@ -104,6 +104,7 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 - Exposed variables in classes _MUST_ be defined with an empty getter/setter `{ get; set; }`. Exposed variables in structs _MUST_ be defined as a field (no getter/setter). This is important as the [IL](https://en.wikipedia.org/wiki/Common_Intermediate_Language) is rewritten to read / write the native UE4 object memory.
 - `[UProperty]` states that the property should be exposed to UE4.
 - `[EditAnywhere]` states that the property should be visible in the details panel and can be edited. Use `[VisibleAnywhere]` if you want it to be visible but not editable.
+- `[BlueprintReadWrite]` states that the property can be accessed via get/set nodes to modify the value.
 - `[Category]` can be used to list the given function / variable within the named category. Sub categories can be used such as "MyCategory|MySubCategory". Spaces shouldn't be used between the '|' separator.
 - `[ExposeOnSpawn]` can be used to make a variable visible as an input pin when constructing a C# type from Blueprint.
 
