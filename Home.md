@@ -4,4 +4,5 @@ If you're not familiar with the general architecture of UE4 you should reference
 
 --- 
 
-- [Exposing types to UE4](https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4)
+- [Plugin setup](https://github.com/pixeltris/USharp/wiki/Plugin-Setup)
+- [Exposing C# defined types to UE4](https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4)
