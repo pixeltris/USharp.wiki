@@ -111,8 +111,8 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 
 ### Delegates
 
-- Classes which inherit from FDelegate<T> are exposed to UE4 as single-cast delegates. Single-cast delegates can be only be bound to 1 target function.
-- Classes which inherit from FMulticastDelegate<T> are exposed to UE4 as multi-cast delegates. Multi-cast delegates can be bound to many target functions.
+- Classes which inherit from `FDelegate` are exposed to UE4 as single-cast delegates. Single-cast delegates can be only be bound to 1 target function.
+- Classes which inherit from `FMulticastDelegate` are exposed to UE4 as multi-cast delegates. Multi-cast delegates can be bound to many target functions.
 
 ### Variables
 
