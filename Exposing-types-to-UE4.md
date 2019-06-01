@@ -1,0 +1,116 @@
+The following code shows some of the basic functionality of exposing C# defined types to UE4
+
+```csharp
+[UClass]
+class AExampleClass : AActor, IExampleInterface
+{
+    [UProperty, EditAnywhere, BlueprintReadWrite, Category("MyCategory")]
+    public int ExampleValue { get; set; }
+
+    [UProperty, EditAnywhere, BlueprintReadWrite]
+    public FExampleStruct ExampleStruct { get; set; }
+
+    [UProperty, EditAnywhere, BlueprintReadWrite]
+    public EExampleEnum ExampleEnum { get; set; }
+
+    public override void Initialize(FObjectInitializer initializer)
+    {
+        ExampleValue = 10;
+        ExampleStruct = new FExampleStruct() { Value1 = 20, Value2 = 30 };
+        ExampleEnum = EExampleEnum.Val2;
+
+        // Enable tick
+        PrimaryActorTick.SetStartWithTickEnabled(true);
+        PrimaryActorTick.SetCanEverTick(true);
+    }
+
+    protected override void BeginPlay()
+    {
+        base.BeginPlay();
+    }
+
+    protected override void ReceiveTick_Implementation(float DeltaSeconds)
+    {
+        base.ReceiveTick_Implementation(DeltaSeconds);
+    }
+
+    [UFunction, BlueprintCallable]
+    public void ExampleFunction(int value)
+    {
+        PrintString("ExampleFunction: " + value, FLinearColor.Red);
+    }
+
+    public void InterfaceFunction(int value)
+    {
+        PrintString("InterfaceFunction: " + value, FLinearColor.Red);
+    }
+}
+
+[UStruct]
+struct FExampleStruct
+{
+    [UProperty, EditAnywhere, BlueprintReadWrite]
+    public int Value1;
+    [UProperty, EditAnywhere, BlueprintReadWrite]
+    public int Value2;
+}
+
+[UInterface]
+interface IExampleInterface : IInterface
+{
+    [UFunction, BlueprintCallable]
+    void InterfaceFunction(int value);
+}
+
+[UEnum]
+enum EExampleEnum : byte
+{
+    Val1,
+    Val2
+}
+```
+
+### Exposed types
+
+By default all UE4 exposed classes / structs / interfaces / enums are visible to Blueprint. If you don't want your type to be used from Blueprint then add the `[NotBlueprintType]` attribute. If you don't want your class to be inheritable by Blueprint add the `[NotBlueprintable]` attribute.
+
+### Classes
+
+- `[UClass]` states that the class should be exposed to UE4.
+- `Initialize(FObjectInitializer initializer)` is called when an object is constructed. This function should be used as a replacement of the regular C# constructor (it's unsafe to access anything UE4 related in the regular C# constructor). `Initialize()` (parameterless) will be called after hotreload for C# objects which already exist in the world.
+
+### Structs
+
+- `[UStruct]` states that the struct should be exposed to UE4.
+
+### Interfaces
+
+- `[UInterface]` states that the interface should be exposed to UE4. Exposed interfaces _MUST_ also inherit IInterface (this is important so that the UObject can be resolved from the interface).
+- All interface functions currently need to be exposed to UE4 via the `[UFunction]` attribute (untagged functions may result in a runtime error).
+
+### Enums
+
+- `[UEnum]` states that the enum should be exposed to UE4.
+- Due to Blueprint limitations enums should be of type byte `enum FMyEnum : byte`. If you want a UE4 exposed enum to not be a byte then you need to flag your enum as `[NotBlueprintType]`.
+
+### Variables
+
+- Exposed variables in classes _MUST_ be defined with an empty getter/setter `{ get; set; }`. Exposed variables in structs _MUST_ be defined as a field (no getter/setter). This is important as the [IL](https://en.wikipedia.org/wiki/Common_Intermediate_Language) is rewritten to read / write the native UE4 object memory.
+- `[UProperty]` states that the property should be exposed to UE4.
+- `[EditAnywhere]` states that the property should be visible in the details panel and can be edited. Use `[VisibleAnywhere]` if you want it to be visible but not editable.
+- `[Category]` can be used to list the given function / variable within the named category. Sub categories can be used such as "MyCategory|MySubCategory". Spaces shouldn't be used between the '|' separator.
+- `[ExposeOnSpawn]` can be used to make a variable visible as an input pin when constructing a C# type from Blueprint.
+
+### Functions
+
+- `[UFunction]` states that the function should be exposed to UE4.
+- `[BlueprintCallable]` states that the function can be called from Blueprint.
+- `[BlueprintPure]` states that the function doesn't modify the owning object in any way. In Blueprint these functions don't have an execution pin.
+- `[Exec]` the function can be executed from the in-game console.
+- `[BlueprintNativeEvent]` states that the function is virtual, and has an implementation defined in C#. An additional function with an `_Implementation` suffix must be defined with the implementation of the function. The non `_Implementation` function body should be left blank as the code will be re-written to call the most derived implementation (which may be defined in Blueprint).
+- `[BlueprintImplementableEvent]` states the the function can be implemented in Blueprint. The function body should be left blank in C# as the code will be re-written to call the Blueprint function.
+- `[RPC]` is used for [Remote Procedure Calls](https://docs.unrealengine.com/en-US/Gameplay/Networking/Actors/RPCs). There is only 1 attribute, and enums are used to configure how the RPC is set up. `_Implementation` / `_Validate` should be implemented in a similar way to C++.
+
+### UMeta
+
+- The `[UMeta]` attribute can be used to add additional metadata values which aren't already implemented as custom attributes. See [UMetaAttribute.cs](https://github.com/pixeltris/USharp/blob/master/Managed/UnrealEngine.Runtime/UnrealEngine.Runtime/Internal/Attributes/UMetaAttribute.cs) for a list of the majority of the metadata keys in UE4.
