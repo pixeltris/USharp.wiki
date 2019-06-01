@@ -74,6 +74,16 @@ enum EExampleEnum : byte
     Val1,
     Val2
 }
+
+class FExampleSimpleDelegate : FDelegate<FExampleSimpleDelegate.Signature>
+{
+    public delegate void Signature(int arg1, int ag2);
+}
+
+class FExampleMulticastDelegate : FMulticastDelegate<FExampleMulticastDelegate.Signature>
+{
+    public delegate void Signature(int arg1, int ag2);
+}
 ```
 
 ### Exposed types
@@ -99,6 +109,11 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 - `[UEnum]` states that the enum should be exposed to UE4.
 - Due to Blueprint limitations enums should be of type byte `enum FMyEnum : byte`. If you want a UE4 exposed enum to not be a byte then you need to flag your enum as `[NotBlueprintType]`.
 
+### Delegates
+
+- Classes which inherit from FDelegate<T> are exposed to UE4 as single-cast delegates. Single-cast delegates can be only be bound to 1 target function.
+- Classes which inherit from FMulticastDelegate<T> are exposed to UE4 as multi-cast delegates. Multi-cast delegates can be bound to many target functions.
+
 ### Variables
 
 - Exposed variables in classes _MUST_ be defined with an empty getter/setter `{ get; set; }`. Exposed variables in structs _MUST_ be defined as a field (no getter/setter). This is important as the [IL](https://en.wikipedia.org/wiki/Common_Intermediate_Language) is rewritten to read / write the native UE4 object memory.
@@ -121,3 +136,35 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 ### UMeta
 
 - The `[UMeta]` attribute can be used to add additional metadata values which aren't already implemented as custom attributes. See [UMetaAttribute.cs](https://github.com/pixeltris/USharp/blob/master/Managed/UnrealEngine.Runtime/UnrealEngine.Runtime/Internal/Attributes/UMetaAttribute.cs) for a list of the majority of the metadata keys in UE4.
+
+### Supported built-in types
+
+The following types can be exposed as variables / function params which are visible to Blueprint:
+
+`IList, ISet, IDictionary, TSubclassOf, TSoftObject, TSoftClass, UObject, float, int, long, byte, FName, bool, string, FText, delegates, enums`
+
+The following types can also be exposed to UE4 as variables / function params (but not to Blueprint):
+
+`sbyte, short, ushort, uint, ulong, double, TLazyObject, TWeakObject`
+
+- Care should be taken when dealing with FText (disposing is required when creating a new FText object, as FText is reference counted in C++).
+
+### Fixed sized arrays
+
+Regular arrays (e.g. `int[] MyArray`) can't normally be used on anything exposed to UE4. One exception to this is for fixed sized arrays on structs (this is subject to change in the future for performance reasons). Fixed sized arrays allows you to define an array which size will always be the same. Any regular array in a struct is treated as a fixed sized array, `FixedSizeArrayDim` should be set appropriately.
+
+```csharp
+[UClass]
+class UFixedArrayTestClass : UObject
+{
+    [UProperty(FixedSizeArrayDim = 10), EditAnywhere, BlueprintReadWrite]
+    public TFixedSizedArray<int> MyArray { get; set; }
+}
+
+[UStruct]
+struct FFixedArrayTestStruct
+{
+    [UProperty(FixedSizeArrayDim = 10), EditAnywhere, BlueprintReadWrite]
+    public int[] MyArray;
+}
+```
