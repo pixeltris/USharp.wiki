@@ -6,7 +6,7 @@ If you are MacOS you need to install Xcode
 
 If you are on MacOS or Linux (or want to run Mono on Windows) you need to grab the latest version of x64 Mono from https://www.mono-project.com/download/stable/
 
-If you want to run .NET Core you need to download the .NET Core _**3.0 preview build**_ from https://github.com/dotnet/core-sdk/blob/master/README.md#installers-and-binaries
+If you want to run .NET Core you need to download the .NET Core _**3.0 preview build**_ from https://github.com/dotnet/core-sdk/blob/master/README.md#installers-and-binaries. _If you're on Linux you *must* use .NET Core as Mono is [currently broken](https://github.com/pixeltris/USharp/issues/49)._
 
 # Compiling USharp
 
