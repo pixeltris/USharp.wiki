@@ -1,3 +1,9 @@
+If you're not familiar with the general architecture of UE4 you should reference the following when getting started with C# / UE4
+- https://docs.unrealengine.com/en-US/Programming/UnrealArchitecture
+- https://docs.unrealengine.com/en-US/Gameplay/Framework
+
+---
+
 The following code shows some of the basic functionality of exposing C# defined types to UE4
 
 ```csharp
