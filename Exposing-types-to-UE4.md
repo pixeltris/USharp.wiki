@@ -108,6 +108,7 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 
 - `[UEnum]` states that the enum should be exposed to UE4.
 - Due to Blueprint limitations enums should be of type byte `enum FMyEnum : byte`. If you want a UE4 exposed enum to not be a byte then you need to flag your enum as `[NotBlueprintType]`.
+- `[Bitflags]` states that the enum can is to be used as a bitmask. If you want to use real flags values (0x2, 0x4, 0x8, etc) then you also want to use `[UseEnumValuesAsMaskValuesInEditor]`. If you don't use the second attribute then all values will be treated as bit indices, which can be interacted with via the class `Bitflags`.
 
 ### Delegates
 
