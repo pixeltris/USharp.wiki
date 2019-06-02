@@ -96,3 +96,25 @@ class UTestComponent : UActorComponent
 {
 }
 ```
+
+## Binding input
+
+```csharp
+[UClass]
+class AInputTestCharacter : ACharacter
+{
+    protected override void SetupPlayerInputComponent(UInputComponent playerInputComponent)
+    {
+        base.SetupPlayerInputComponent(playerInputComponent);
+
+        // Set-up "Trigger" in the input bindings in the editor.
+        playerInputComponent.BindAction("Trigger", EInputEventType.Pressed, OnTrigger);
+    }
+
+    // Must be marked as a [UFunction] so that the engine can call this function when the button is pressed
+    [UFunction]
+    private void OnTrigger()
+    {
+        PrintString("OnTrigger", FLinearColor.Red);
+    }
+}
