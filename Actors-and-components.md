@@ -1,4 +1,4 @@
-This briefly covers the basics of using AActor and UActorComponent
+This covers the basics of using AActor and UActorComponent
 
 ## Enabling tick
 
