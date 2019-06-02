@@ -1,6 +1,6 @@
 This briefly covers the basics of using AActor and UActorComponent
 
-### Enabling tick
+## Enabling tick
 
 The properties `AActor.PrimaryActorTick` / `UActorComponent.PrimaryComponentTick` are used to control the ticking functionality of actors and components. These properties are of type `FTickFunction` which is a struct (essentially a pointer to the C++ `FTickFunction`).
 
