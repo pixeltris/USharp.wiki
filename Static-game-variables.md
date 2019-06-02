@@ -2,7 +2,7 @@ There are a few different ways of expressing static variables in USharp.
 
 - Regular static variables which persist between each "Play" session.
 - `GameStaticVar<T>` variables which are reset on each "Play" session.
-- `WorldStaticVar<T>` can also be used to hold a value per world.
+- `WorldStaticVar<T>` holds a value per world.
 - Variables inside `UGameInstance` (there is only ever 1 instance of this type per "Play" session).
 
 `UGameInstance` may be preferred when dealing with UObject instances which may be destroyed when no longer referenced.
