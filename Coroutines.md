@@ -2,7 +2,7 @@ USharp has [coroutines](https://github.com/pixeltris/USharp/tree/master/Managed/
 
 Coroutines can be used to execute code over several frames in a safe manner. Each coroutine belongs to a UObject, when that UObject is destroyed any coroutines associated with that UObject will also be destroyed. Additionally when the game is paused whilst playing in the editor, all coroutines timers will be paused (if waiting on 'X' frames or game time).
 
-In the following example an `AStaticMeshActor` is spawned on `BeginPlay` with a simple box mesh and a dynamic material. Every second the material color is changed.
+In the following example an `AStaticMeshActor` is spawned on `BeginPlay` with a simple box mesh and a dynamic material. Every 2 seconds the material color is changed.
 
 _It's advisable to start coroutines in `BeginPlay` (or later). Starting a coroutine in the `Initialize` function will start coroutines on many undesirable objects created internally by UE4._
 
