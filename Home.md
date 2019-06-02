@@ -1,4 +1,4 @@
-It's recommended to learn how to use USharp by working from one of the [template projects](https://github.com/pixeltris/USharp/tree/master/Templates). Below are a few topics which describe the basics.
+It's recommended to learn how to use USharp by working from one of the [template projects](https://github.com/pixeltris/USharp/tree/master/Templates). Below are a few topics which describe some of the basics.
 
 - [Plugin setup](https://github.com/pixeltris/USharp/wiki/Plugin-Setup)
 - [Exposing C# defined types to UE4](https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4)
