@@ -86,7 +86,7 @@ class FExampleMulticastDelegate : FMulticastDelegate<FExampleMulticastDelegate.S
 }
 ```
 
-### Exposed types
+### Blueprint visibility
 
 By default all UE4 exposed classes / structs / interfaces / enums are visible to Blueprint. If you don't want your type to be used from Blueprint then add the `[NotBlueprintType]` attribute. If you don't want your class to be inheritable by Blueprint add the `[NotBlueprintable]` attribute.
 
