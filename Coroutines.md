@@ -75,7 +75,7 @@ class ACoroutineTest : AActor
         // - Couroutines don't exist in UE4, they have been adapted from Unity and as such have a very similar API.
         // - Storing the Coroutine object isn't required, but may be useful for additional control over the coroutine.
         // - Coroutine objects can be pooled. Use StartCoroutine(MyCoroutine(), false) to disable pooling.
-        myCoroutine = StartCoroutine(this, ChangeColor(dynamicMaterial));
+        myCoroutine = StartCoroutine(ChangeColor(dynamicMaterial));
 
         spawnedMeshActor = meshActor;
     }
