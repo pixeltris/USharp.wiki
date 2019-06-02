@@ -3,7 +3,7 @@
 - [Actors and components](https://github.com/pixeltris/USharp/wiki/Actors-and-components)
 - [Coroutines](https://github.com/pixeltris/USharp/wiki/Coroutines)
 - [Static game variables](https://github.com/pixeltris/USharp/wiki/Static-game-variables)
-
+- [Debugging](https://github.com/pixeltris/USharp/wiki/Debugging)
 ---
 
 USharp not quite what you're after? [Check out some of the other scripting plugins for UE4](https://github.com/pixeltris/USharp/wiki/Related-Projects)
