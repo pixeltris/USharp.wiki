@@ -141,7 +141,7 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 
 The following types can be exposed as variables / function params which are visible to Blueprint:
 
-`IList, ISet, IDictionary, TSubclassOf, TSoftObject, TSoftClass, UObject, float, int, long, byte, FName, bool, string, FText, delegates, enums`
+`IList, ISet, IDictionary, TSubclassOf, TSoftObject, TSoftClass, UObject, float, int, long, byte, FName, bool, string, FText, delegates, interfaces, enums, structs`
 
 The following types can also be exposed to UE4 as variables / function params (but not to Blueprint):
 
