@@ -88,16 +88,16 @@ class ACoroutineTest : AActor
         // dynamicMaterial is only kept alive from UE4 garbage collection because it's on the actor mesh. If for some reason the material
         // were removed from the actor mesh, then UE4 would mark the material for garbage collection. Any further access via C# could result
         // in invalid memory being accessed. To keep a UObject alive forever (if not referenced by a property) you can call AddToRoot or set IsRooted
+        FName paramName = (FName)"Color";
         while (true)
         {
-            const string paramName = "Color";
-            dynamicMaterial.SetVectorParameterValue((FName)paramName, FLinearColor.Blue);
+            dynamicMaterial.SetVectorParameterValue(paramName, FLinearColor.Blue);
             yield return Coroutine.WaitForSeconds(2);
-            dynamicMaterial.SetVectorParameterValue((FName)paramName, FLinearColor.Red);
+            dynamicMaterial.SetVectorParameterValue(paramName, FLinearColor.Red);
             yield return Coroutine.WaitForSeconds(2);
-            dynamicMaterial.SetVectorParameterValue((FName)paramName, FLinearColor.Green);
+            dynamicMaterial.SetVectorParameterValue(paramName, FLinearColor.Green);
             yield return Coroutine.WaitForSeconds(2);
-            dynamicMaterial.SetVectorParameterValue((FName)paramName, FLinearColor.Yellow);
+            dynamicMaterial.SetVectorParameterValue(paramName, FLinearColor.Yellow);
             yield return Coroutine.WaitForSeconds(2);
         }
     }
