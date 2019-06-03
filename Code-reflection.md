@@ -1,6 +1,6 @@
 There may be times when you want to access a Blueprint (or C++) class at runtime which wouldn't have normally been accessible from C#. The [UE4 reflection system](https://www.unrealengine.com/en-US/blog/unreal-property-system-reflection) makes this possible.
 
-In the following example the short path of a Blueprint class is used to look up the class information, find a int32 property named `TestValue`, and set the value on all actors of that type in the world.
+In the following example the short path of a Blueprint class is used to find the class, get a int32 property named `TestValue`, and then set the value on all actors of that class type in the world.
 
 ```csharp
 [UFunction]
