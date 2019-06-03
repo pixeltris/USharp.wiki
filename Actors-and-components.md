@@ -141,6 +141,8 @@ class AFindActorsTest : AActor
 
 ## Binding input
 
+The most common way of handling input is the `SetupPlayerInputComponent` function of a `ACharacter` derived class.
+
 ```csharp
 [UClass]
 class AInputTestCharacter : ACharacter
@@ -160,3 +162,31 @@ class AInputTestCharacter : ACharacter
         PrintString("OnTrigger", FLinearColor.Red);
     }
 }
+````
+
+It's also possible to handle input on any `AActor` instance by enabling input for that actor and then binding the inputs. The following shows an example of explicitly binding the 'C' keyboard key, and allowing that input event to also be handled elsewhere by disabling `ConsumeInput`.
+
+```csharp
+[UClass]
+class AInputTestActor : AActor
+{
+    protected override void BeginPlay()
+    {
+        base.BeginPlay();
+
+        APlayerController playerController = World.GetFirstPlayerController();
+        if (playerController != null)
+        {
+            EnableInput(playerController);// This will create InputComponent (if not already created)
+            FInputKeyBindingHandle handle = InputComponent.BindKey(EKeys.C, EInputEventType.Pressed, CPressed);
+            handle.ConsumeInput = false;
+        }
+    }
+
+    [UFunction]
+    void CPressed()
+    {
+        World.PrintString(GetFullName(), FLinearColor.Red);
+    }
+}
+```
