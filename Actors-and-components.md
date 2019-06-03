@@ -121,7 +121,7 @@ This finds all actors of type `ASomeActor` in the world, then finds all mesh com
 
 ```csharp
 [UClass]
-class AFindObjectsTest : AActor
+class AFindActorsTest : AActor
 {
     protected override void BeginPlay()
     {
