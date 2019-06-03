@@ -7,21 +7,39 @@ The properties `AActor.PrimaryActorTick` / `UActorComponent.PrimaryComponentTick
 Enabling AActor tick:
 
 ```csharp
-public override void Initialize(FObjectInitializer initializer)
+[UClass]
+class ATickTest1 : AActor
 {
-    base.Initialize(initializer);
-    PrimaryActorTick.SetStartWithTickEnabled(true);
-    PrimaryActorTick.SetCanEverTick(true);
+    public override void Initialize(FObjectInitializer initializer)
+    {
+        base.Initialize(initializer);
+        PrimaryActorTick.SetStartWithTickEnabled(true);
+        PrimaryActorTick.SetCanEverTick(true);
+    }
+
+    protected override void ReceiveTick_Implementation(float DeltaSeconds)
+    {
+        base.ReceiveTick_Implementation(DeltaSeconds);
+    }
 }
 ```
 
 Enabling UActorComponent tick:
 ```csharp
-public override void Initialize(FObjectInitializer initializer)
+[UClass]
+class UTickTest2 : UActorComponent
 {
-    base.Initialize(initializer);
-    PrimaryComponentTick.SetStartWithTickEnabled(true);
-    PrimaryComponentTick.SetCanEverTick(true);
+    public override void Initialize(FObjectInitializer initializer)
+    {
+        base.Initialize(initializer);
+        PrimaryComponentTick.SetStartWithTickEnabled(true);
+        PrimaryComponentTick.SetCanEverTick(true);
+    }
+
+    protected override void ReceiveTick_Implementation(float DeltaSeconds)
+    {
+        base.ReceiveTick_Implementation(DeltaSeconds);
+    }
 }
 ```
 
