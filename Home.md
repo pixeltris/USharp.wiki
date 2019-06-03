@@ -3,6 +3,7 @@
 - [Actors and components](https://github.com/pixeltris/USharp/wiki/Actors-and-components)
 - [Coroutines](https://github.com/pixeltris/USharp/wiki/Coroutines)
 - [Static game variables](https://github.com/pixeltris/USharp/wiki/Static-game-variables)
+- [Code reflection (dynamically access Blueprint types)](https://github.com/pixeltris/USharp/wiki/Code-reflection)
 - [Debugging](https://github.com/pixeltris/USharp/wiki/Debugging)
 ---
 
