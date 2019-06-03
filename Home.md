@@ -1,6 +1,7 @@
 - [Plugin setup](https://github.com/pixeltris/USharp/wiki/Plugin-Setup)
 - [Exposing C# defined types to UE4](https://github.com/pixeltris/USharp/wiki/Exposing-types-to-UE4)
 - [Actors and components](https://github.com/pixeltris/USharp/wiki/Actors-and-components)
+- [Binding input](https://github.com/pixeltris/USharp/wiki/Actors-and-components#binding-input)
 - [Coroutines](https://github.com/pixeltris/USharp/wiki/Coroutines)
 - [Static game variables](https://github.com/pixeltris/USharp/wiki/Static-game-variables)
 - [Code reflection (dynamically access Blueprint types)](https://github.com/pixeltris/USharp/wiki/Code-reflection)
