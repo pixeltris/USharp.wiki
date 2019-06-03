@@ -115,6 +115,30 @@ class UTestComponent : UActorComponent
 }
 ```
 
+## Finding actors / components
+
+This finds all actors of type `ASomeActor` in the world, then finds all mesh components on those actors and disables the renderer.
+
+```csharp
+[UClass]
+class AFindObjectsTest : AActor
+{
+    protected override void BeginPlay()
+    {
+        base.BeginPlay();
+        ASomeActor[] actors = UGameplayStatics.GetAllActorsOfClass<ASomeActor>(this);
+        foreach (ASomeActor actor in actors)
+        {
+            UStaticMeshComponent[] components = actor.GetComponentsByClass<UStaticMeshComponent>();
+            foreach (UStaticMeshComponent component in components)
+            {
+                component.SetHiddenInGame(true);
+            }
+        }
+    }
+}
+```
+
 ## Binding input
 
 ```csharp
