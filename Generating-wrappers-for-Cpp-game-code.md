@@ -13,4 +13,4 @@ In the UE4 command box type `USharpGen gameplugins`
 There are a couple of ways to generate wrappers for engine plugins which weren't already handled when setting up USharp:
 
 1) In the UE4 command box you can type `USharpGen module TheNameOfThePlugin`, followed by `USharpGen compile`.
-2) Add the module name to the [module whitelist](https://github.com/pixeltris/USharp/blob/master/Settings/ModulesWhitelist.txt). Then regenerate the modules using UE4 command box commands `USharpGen modules`, followed by `USharpGen compile`. You can alternatively delete the folder under `/Plugins/USharp/Binaries/Managed/Modules/` and reopen the editor (which will regenerate the modules based on the whitelist file).
+2) Add the module name to the [module whitelist](https://github.com/pixeltris/USharp/blob/master/Settings/ModulesWhitelist.txt). Then regenerate the modules using UE4 command box command `USharpGen modules`, followed by `USharpGen compile`. You can alternatively delete the folder under `/Plugins/USharp/Binaries/Managed/Modules/` and reopen the editor (which will regenerate the modules based on the whitelist file).
