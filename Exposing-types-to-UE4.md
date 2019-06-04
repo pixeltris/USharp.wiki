@@ -40,12 +40,37 @@ class AExampleClass : AActor, IExampleInterface
         base.ReceiveTick_Implementation(DeltaSeconds);
     }
 
+    // This is an example of a BlueprintCallable function
     [UFunction, BlueprintCallable]
     public void ExampleFunction(int value)
     {
         PrintString("ExampleFunction: " + value, FLinearColor.Red);
     }
 
+    // This is an example of a BlueprintNativeEvent function
+    [UFunction, BlueprintCallable, BlueprintNativeEvent]
+    public void ExampleVirtualFunction(int value)
+    {
+        // This code will get overwritten by AssemblyRewriter.
+        // Write the code in the _Implementation function.
+        throw new NotImplementedException();
+    }
+
+    protected virtual void ExampleVirtualFunction_Implementation(int value)
+    {
+        PrintString("ExampleVirtualFunction: " + value, FLinearColor.Red);
+    }
+
+    // This is an example of a BlueprintImplementableEvent function
+    [UFunction, BlueprintCallable, BlueprintImplementableEvent]
+    public void ExampleBlueprintImplementedFunction(int value)
+    {
+        // This code will get overwritten by AssemblyRewriter.
+        // No _Implementation function is required as it should be implemented in Blueprint.
+        throw new NotImplementedException();
+    }
+
+    // This is an example of a interface function
     public void InterfaceFunction(int value)
     {
         PrintString("InterfaceFunction: " + value, FLinearColor.Red);
