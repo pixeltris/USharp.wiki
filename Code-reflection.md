@@ -22,3 +22,29 @@ private void OnClick()
     }
 }
 ```
+
+It's also possible to dynamically invoke functions using `UObject.DynaimcInvoke` (by passing the function name) or `UFunction.DynamicInvoke`. It should be noted that these kind of function calls are much more expensive than other kinds of function calls.
+
+The following example calls the function `TestFunc` defined in a Blueprint, where there is 1 input of type `Integer` which is passed by reference. The modified value is then printed to the screen.
+
+```csharp
+[UFunction]
+private void OnClick()
+{
+    UClass unrealClass = UClass.GetClass("SomeBlueprintClass_C");
+    if (unrealClass != null)
+    {
+        UFunction function = unrealClass.FindFunctionByName((FName)"TestFunc", false);
+        if (function != null)
+        {
+            AActor[] actors = UGameplayStatics.GetAllActorsOfClass(this, unrealClass);
+            foreach (AActor actor in actors)
+            {
+                object[] args = { 0 };
+                function.DynamicInvoke(actor, args);
+                PrintString("TestFunc: " + args[0], FLinearColor.Red);
+            }
+        }
+    }
+}
+```
