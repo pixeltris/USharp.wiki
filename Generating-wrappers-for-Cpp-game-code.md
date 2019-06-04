@@ -2,7 +2,7 @@
 
 In the UE4 command box type `USharpGen game`
 
-A new C# project file should have been added to your sln called `YourProjectName.Native`. This contains bindings for anything publicly exposed to UE4 (via UFUNCTION, UPROPERTY, etc).
+A new C# project file should have been added to your sln called `YourProjectName.Native`. This contains bindings for anything publicly exposed to UE4 from your C++ game code (via UFUNCTION, UPROPERTY, etc). You need to run this command every time you want to update the C# wrapper code.
 
 ### Generate C# wrappers for C++ game plugins
 
