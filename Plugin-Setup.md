@@ -39,6 +39,7 @@ You can now start writing C#! Currently there isn't much documentation but look 
 - If the "C#" tab doesn't exist in the "New Project" window; USharp wasn't compiled properly or isn't an enabled plugin.
 - If you need to regenerate C# engine wrapper code you can do so using the `USharpGen modules` command followed by `USharpGen compile` (in Unreal's command box available from `Window->Developer Tools->Output Log`). _NOTE: Requires a USharp project to be loaded to use the commands._
 - If your C# project can't resolve UnrealEngine.Runtime.dll / UnrealEngine.dll references; manually add a reference to `/USharp/Binaries/Managed/Modules/bin/Debug/UnrealEngine.dll` and `/USharp/Binaries/Managed/UnrealEngine.Runtime.dll` (you may need to also try regenerating C# engine wrapper code).
+- If there is missing C# wrapper code for a plugin you want to use, you can manually add it following the instructions [here](https://github.com/pixeltris/USharp/wiki/Generating-wrappers-for-Cpp-game-code#generate-c-wrappers-for-c-engine-plugins).
 
 # Packaging and enabling multiple .NET runtimes
 
