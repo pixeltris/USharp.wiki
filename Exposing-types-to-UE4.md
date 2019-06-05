@@ -70,7 +70,7 @@ class AExampleClass : AActor, IExampleInterface
         throw new NotImplementedException();
     }
 
-    // This is an example of a interface function
+    // This is an example of an interface function
     public void InterfaceFunction(int value)
     {
         PrintString("InterfaceFunction: " + value, FLinearColor.Red);
