@@ -19,6 +19,13 @@ class AExampleClass : AActor, IExampleInterface
     [UProperty, EditAnywhere, BlueprintReadWrite]
     public EExampleEnum ExampleEnum { get; set; }
 
+    [UProperty, EditAnywhere, BlueprintReadWrite]
+    public FExampleSimpleDelegate SimpleDelegate { get; set; }
+
+    // BlueprintAssignable / BlueprintCallable are special values used for multicast delegates
+    [UProperty(PropFlags.BlueprintAssignable | PropFlags.BlueprintCallable), EditAnywhere, BlueprintReadWrite]
+    public FExampleSimpleDelegate SimpleDelegate { get; set; }
+
     public override void Initialize(FObjectInitializer initializer)
     {
         ExampleValue = 10;
@@ -45,6 +52,16 @@ class AExampleClass : AActor, IExampleInterface
     public void ExampleFunction(int value)
     {
         PrintString("ExampleFunction: " + value, FLinearColor.Red);
+
+        // Bind the delegates in Blueprint, this will call the bound target
+        if (SimpleDelegate.IsBound)
+        {
+            SimpleDelegate.Invoke(value, 200);
+        }
+        if (SimpleMulticastDelegate.IsBound)
+        {
+            SimpleMulticastDelegate.Invoke(value, 300);
+        }
     }
 
     // This is an example of a BlueprintNativeEvent function
@@ -139,6 +156,7 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 
 - Classes which inherit from `FDelegate` are exposed to UE4 as single-cast delegates. Single-cast delegates can be only be bound to 1 target function.
 - Classes which inherit from `FMulticastDelegate` are exposed to UE4 as multi-cast delegates. Multi-cast delegates can be bound to many target functions.
+- `FMulticastDelegate` can use a couple of custom flags when exposed as a `UProperty`: `PropFlags.BlueprintAssignable` and `PropFlags.BlueprintCallable`. These allow multicast delegates to be assigned / called from Blueprint.
 
 ### Variables
 
