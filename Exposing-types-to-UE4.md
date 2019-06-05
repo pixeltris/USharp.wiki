@@ -24,7 +24,7 @@ class AExampleClass : AActor, IExampleInterface
 
     // BlueprintAssignable / BlueprintCallable are special values used for multicast delegates
     [UProperty(PropFlags.BlueprintAssignable | PropFlags.BlueprintCallable), EditAnywhere, BlueprintReadWrite]
-    public FExampleSimpleDelegate SimpleDelegate { get; set; }
+    public FExampleMulticastDelegate MulticastDelegate { get; set; }
 
     public override void Initialize(FObjectInitializer initializer)
     {
@@ -58,9 +58,9 @@ class AExampleClass : AActor, IExampleInterface
         {
             SimpleDelegate.Invoke(value, 200);
         }
-        if (SimpleMulticastDelegate.IsBound)
+        if (MulticastDelegate.IsBound)
         {
-            SimpleMulticastDelegate.Invoke(value, 300);
+            MulticastDelegate.Invoke(value, 300);
         }
     }
 
