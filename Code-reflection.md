@@ -23,7 +23,9 @@ private void OnClick()
 }
 ```
 
-It's also possible to dynamically invoke functions using `UObject.DynaimcInvoke` (by passing the function name) or `UFunction.DynamicInvoke`. It should be noted that these kind of function calls are much more expensive than other kinds of function calls.
+### DynamicInvoke
+
+It's also possible to dynamically invoke functions using `UObject.DynamicInvoke` (by passing the function name) or `UFunction.DynamicInvoke`. It should be noted that these kind of function calls are much more expensive than other kinds of function calls.
 
 The following example calls the function `TestFunc` defined in a Blueprint, where there is 1 input of type `Integer` which is passed by reference. The modified value is then printed to the screen.
 
@@ -44,6 +46,29 @@ private void OnClick()
                 function.DynamicInvoke(actor, args);
                 PrintString("TestFunc: " + args[0], FLinearColor.Red);
             }
+        }
+    }
+}
+```
+
+### Access Blueprint variables from a Blueprint object
+
+This is similar to the first example. Here we have a Blueprint defined type and pass an instance of it in as a function parameter to a C# defined function.
+
+We can't directly access the properties / functions defined in the Blueprint (as C# doesn't know about them). But you can use reflection to get this information if you really need to.
+
+```csharp
+[UFunction, BlueprintCallable]
+public void MyFunc(UObject obj)
+{
+    UClass unrealClass = obj.GetClass();
+    if (unrealClass != null)
+    {
+        UIntProperty intProperty = unrealClass.FindPropertyByName((FName)"TestValue") as UIntProperty;
+        if (intProperty != null)
+        {
+            int currentValue = intProperty.Accessor.GetValue(obj);
+            intProperty.Accessor.SetValue(obj, currentValue + 1);
         }
     }
 }
