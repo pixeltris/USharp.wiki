@@ -9,7 +9,7 @@ There are a few different ways of expressing static variables in USharp.
 
 ## Regular static variables
 
-`myStaticVar` will start at 100 and be increased for each placed actor, every time "Play" is pressed in the editor. (It wont reset back to 100 when "Play" is pressed a second time).
+`myStaticVar` will start at 100 and be increased for each placed actor, every time "Play" is pressed in the editor (it wont reset back to 100 when "Play" is pressed a second time).
 
 ```csharp
 [UClass]
