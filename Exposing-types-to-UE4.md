@@ -13,8 +13,10 @@ class AExampleClass : AActor, IExampleInterface
     [UProperty, EditAnywhere, BlueprintReadWrite, Category("MyCategory")]
     public int ExampleValue { get; set; } = 50;
 
+    // "return null;" is re-written to return a list which is capable of reading / writing the native memory of UE4
+    // This is a special case, all other properties require auto properties (get;set;)
     [UProperty, EditAnywhere, BlueprintReadWrite]
-    public IList<int> ExampleList { get; set; }// Collections (IList/ISet/IDictionary) have some limitations (see below)
+    public IList<int> ExampleList { get { return null; } }
 
     [UProperty, EditAnywhere, BlueprintReadWrite]
     public FExampleStruct ExampleStruct { get; set; }
@@ -220,4 +222,4 @@ struct FFixedArrayTestStruct
 
 `IList`, `ISet`, `IDictionary` are used to work with collections in UE4. These internally are constructed as wrappers to read/write the native collection memory belonging to underlying the UE4 object. These come with some limiations:
 
-- Don't assign collections e.g. `myObject.MyList = new List<int>();` The setter is internally stripped by `AssemblyRewriter.exe` and an attempt to assign the list will result in an error when compiling `"Using a setter on a property that had a setter stripped! Collections and a few other types have their setters stripped."`
+- Don't assign collections e.g. `myObject.MyList = new List<int>();` The setter is internally stripped by `AssemblyRewriter.exe` and an attempt to assign the list will result in an error when compiling `"Using a setter on a property that had a setter stripped! Collections and a few other types have their setters stripped."`. You can instead modify your property to have just a getter which returns null, to avoid having a setter being exposed at all. This will be re-written to return a collection which is capable of reading / writing native memory.
