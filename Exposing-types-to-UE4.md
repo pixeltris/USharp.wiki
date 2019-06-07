@@ -13,8 +13,8 @@ class AExampleClass : AActor, IExampleInterface
     [UProperty, EditAnywhere, BlueprintReadWrite, Category("MyCategory")]
     public int ExampleValue { get; set; } = 50;
 
-    // "return null;" is re-written to return a list which is capable of reading / writing the native memory of UE4
-    // This is a special case, all other properties require auto properties (get;set;)
+    // "return null;" is re-written to return a list which is capable of
+    // reading / writing the native memory of UE4. All other properties require get;set;
     [UProperty, EditAnywhere, BlueprintReadWrite]
     public IList<int> ExampleList { get { return null; } }
 
