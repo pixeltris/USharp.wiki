@@ -149,7 +149,7 @@ By default all UE4 exposed classes / structs / interfaces / enums are visible to
 ### Interfaces
 
 - `[UInterface]` states that the interface should be exposed to UE4. Exposed interfaces _MUST_ also inherit IInterface (this is important so that the UObject can be resolved from the interface).
-- All interface functions currently need to be exposed to UE4 via the `[UFunction]` attribute (untagged functions may result in a runtime error).
+- Interfaces can be tricky to work with, and may not be ideal for extensive usage. [Read more about the limitations, and some examples of interfaces](https://github.com/pixeltris/USharp/wiki/Interfaces).
 
 ### Enums
 
