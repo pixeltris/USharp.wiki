@@ -60,3 +60,28 @@ interface IMyInterface : IInterface
     int MyFunc1();
 }
 ```
+
+In this example we don't implement an interface, but it's still possible to access IMyInterface if Blueprint inherits from our class and implements the interface.
+
+```csharp
+[UClass]
+class UMyObj : UObject
+{
+    protected override void BeginPlay()
+    {
+        base.BeginPlay();
+        IMyInterface myInterface = GetInterface<IMyInterface>();
+        if (myInterface != null)
+        {
+            FMessage.Log(ELogVerbosity.Log, "Hello " + myInterface.MyFunc1());
+        }
+    }
+}
+
+[UInterface]
+interface IMyInterface : IInterface
+{
+    [UFunction, BlueprintCallable, BlueprintImplementableEvent]
+    int MyFunc1();
+}
+```
