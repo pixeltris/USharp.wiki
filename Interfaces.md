@@ -4,7 +4,7 @@ Interfaces can be used to provide a set of functions which can be implemented by
 
 _All UE4 exposed interfaces are limited to UE4 exposed functions only. You cannot add non exposed functions. The reason for this is that a default implantation is generated which directs function calls where a Blueprint implements an interface._
 
-In the following example the interface `IMyInterface` is exposed with 1 function which is a `BlueprintImplementableEvent`. The function body will get overwritten by `AssemblyRewriter.exe` to redirect the function call to any potential Blueprint which inherits from the class.
+In the following example the interface `IMyInterface` is exposed with 1 function which is a `BlueprintImplementableEvent`. The function body in `UMyObj.MyFunc1` will get overwritten by `AssemblyRewriter.exe` to redirect the function call to any potential Blueprint which inherits from the class.
 
 ```csharp
 [UClass]
