@@ -30,7 +30,7 @@ interface IMyInterface : IInterface
 }
 ```
 
-In this example the situation is the same, but the function is defined as `BlueprintNativeEvent`. We must define both the function body `MyFunc1` and `MyFunc1_Implementation`. The code should be written inside the `_Implementation` function (as `MyFunc1` will be re-written in the same way as the first example).
+In this example the situation is the same, but the function is defined as `BlueprintNativeEvent`. We must define both the function `MyFunc1` and `MyFunc1_Implementation`. The code should be written inside the `_Implementation` function (as `MyFunc1` will be re-written in the same way as the first example).
 
 ```csharp
 [UClass]
