@@ -15,7 +15,6 @@ If you want to run .NET Core you need to download the .NET Core _**3.0 preview b
 - Run `/USharp/Binaries/Managed/PluginInstaller/PluginInstaller.exe` (this must be run via `mono` on MacOS / Linux)
 - In PluginInstaller type the `buildcpp` command to compile the C++ code
 - In PluginInstaller type the `buildcs` command to compile the C# code**
-- _(Optional on Windows)_ In PluginInstaller type the `copyruntime all` command. This will copy Mono / .NET Core locally to the USharp folder.
 
 **_`buildcs` compiles a dll for packaged/shipping builds. Compiling the sln directly does not. The sln can be found at `/USharp/Managed/UnrealEngine.Runtime/UnrealEngine.Runtime.sln`_
 
@@ -56,5 +55,7 @@ Multiple .NET runtimes can be enabled at the same time (.NET Framework, .NET Cor
 CLR is .NET Framework, CoreCLR is .NET Core and Mono obviously Mono. "Package:" means that the given runtime will be packaged when you are packaging your game (only valid for Mono / CoreCLR).
 
 You can determine which runtimes are enabled by typing the `USharpRuntime` command. The same command is also used to switch the active runtime such as `USharpRuntime Mono`. You can also force a hotreload via `USharpRuntime reload`.
+
+_NOTE: Packaging Mono / .NET Core currently requires them to be local to the USharp folder. To do this open `PluginInstaller.exe` and type `copyruntime mono` or `copyruntime coreclr`. This will copy Mono / .NET Core locally to the USharp folder._
 
 _NOTE: Packaging will currently copy the runtime folders 2-3 times due to limitations in packaging. An unmodified Mono folder is around 400MB and and .NET Core is around 70MB. These folders can (and should) be trimmed down where appropriate which depends on your requirements. (It will first copy the runtime to `/YOUR_PROJECT/Binaries/`, then possibly a temporary directory used by the packaging process and then finally the target package directory.)_
