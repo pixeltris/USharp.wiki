@@ -6,6 +6,8 @@ In the following example an `AStaticMeshActor` is spawned on `BeginPlay` with a 
 
 _It's advisable to start coroutines in `BeginPlay` (or later). Starting a coroutine in the `Initialize` function will start coroutines on many undesirable objects created internally by UE4._
 
+_All running coroutines are lost on hotreload which may cause adverse effects if playing in the editor whilst hotreloading._
+
 ```csharp
 [UClass]
 class ACoroutineTest : AActor
