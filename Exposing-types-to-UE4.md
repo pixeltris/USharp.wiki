@@ -146,6 +146,7 @@ Types exposed to UE4 should use the same naming convention as C++. There are che
 - Interfaces are prefixed by 'I' - e.g. IMyInterface
 - Enums are prefixed by 'E' (this is optional) - e.g. EMyEnum
 - Structs are prefixed by 'F' - e.g. FMyStruct
+- Delegates are prefixed by 'F' - e.g. FMyDelegate
 
 ### Classes
 
