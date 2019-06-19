@@ -137,6 +137,16 @@ class FExampleMulticastDelegate : FMulticastDelegate<FExampleMulticastDelegate.S
 
 By default all UE4 exposed classes / structs / interfaces / enums are visible to Blueprint. If you don't want your type to be used from Blueprint then add the `[NotBlueprintType]` attribute. If you don't want your class to be inheritable by Blueprint add the `[NotBlueprintable]` attribute.
 
+### Naming conventions
+
+Types exposed to UE4 should use the same naming convention as C++. There are checks which enforce you to use these naming conventions:
+
+- Classes that inherit from UObject are prefixed by 'U' - e.g. UMyObject
+- Classes that inherit from AActor are prefixed by 'A' - e.g. AMyActor
+- Interfaces are prefixed by 'I' - e.g. IMyInterface
+- Enums are prefixed by 'E' (this is optional) - e.g. EMyEnum
+- Structs are prefixed by 'F' - e.g. FMyStruct
+
 ### Classes
 
 - `[UClass]` states that the class should be exposed to UE4.
