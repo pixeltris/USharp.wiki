@@ -1,6 +1,6 @@
 Latent actions can be used to define functions which take an arbitrary amount of time to complete without having to define callback functions in Blueprint (the "Completed" exec pin on the latent function defines the continuation point of execution).
 
-USharp supports 3 versions of latent actions provided by UE4:
+USharp supports 4 versions of latent actions provided by UE4:
 
 - Latent functions (FLatentActionInfo)
 - UGameplayTask
@@ -43,7 +43,7 @@ class FCustomDelay : FUSharpLatentAction
     // This will be displayed above the node in Blueprint whilst the action is running
     public override string GetDescription()
     {
-        return "Delay (" + timeRemaining.ToString("0.000") + " seconds left)";
+        return "Delay (" + TimeRemaining.ToString("0.000") + " seconds left)";
     }
 }
 
@@ -67,12 +67,12 @@ class AMyActor : AActor
         FCustomDelay action = manager.FindExistingAction<FCustomDelay>(latentInfo.CallbackTarget, latentInfo.UUID);
         if (action != null)
         {
-            if (action.Cycle == FCustomDelay.Final)
+            if (action.Cycle != FCustomDelayCycle.Final)
             {
-                return;
+                action.TimeRemaining = delay;
+                action.Cycle = (FCustomDelayCycle)(((int)action.Cycle) + 1);
             }
-            action.TimeRemaining = delay;
-            action.Cycle = (FCustomDelay)(((int)action.Cycle) + 1);
+            cycle = action.Cycle;
         }
         else
         {
