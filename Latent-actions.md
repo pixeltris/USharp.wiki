@@ -15,7 +15,7 @@ USharp supports 4 versions of latent actions provided by UE4:
 
 _Note: There is currently a bug which requires latent functions to have an additional parameter (aside from `FLatentActionInfo`). It will crash without an additional parameter. This crash happens with both C++ and C#._
 
-One example of a C++ defined latent function is [UKismetSystemLibrary::Delay](https://api.unrealengine.com/INT/API/Runtime/Engine/Kismet/UKismetSystemLibrary/Delay/index.html) (known simply as [Delay](https://api.unrealengine.com/INT/BlueprintAPI/Utilities/FlowControl/Delay/index.html) to Blueprint). The following is a C# re-implementation of that latent function which has been slightly modified. The delay will have 3 output execution pins and execute 3 times. The user can define the delay for each execution step.
+One example of a C++ defined latent function is [UKismetSystemLibrary::Delay](https://api.unrealengine.com/INT/API/Runtime/Engine/Kismet/UKismetSystemLibrary/Delay/index.html) (known simply as [Delay](https://api.unrealengine.com/INT/BlueprintAPI/Utilities/FlowControl/Delay/index.html) to Blueprint). The following is a C# re-implementation of that latent function which has been slightly modified. The delay will have 3 output execution pins and execute 3 times.
 
 ```csharp
 class FCustomDelay : FUSharpLatentAction
