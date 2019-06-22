@@ -75,16 +75,17 @@ class AMyActor : AActor
         FCustomDelay action = manager.FindExistingAction<FCustomDelay>(latentInfo.CallbackTarget, latentInfo.UUID);
         if (action != null)
         {
-            if (action.Cycle != FCustomDelayCycle.Final)
+            if (action.Cycle != ECustomDelayCycle.Final)
             {
                 action.TimeRemaining = delay;
-                action.Cycle = (FCustomDelayCycle)(((int)action.Cycle) + 1);
+                action.Cycle = (ECustomDelayCycle)(((int)action.Cycle) + 1);
             }
             cycle = action.Cycle;
         }
         else
         {
             manager.AddNewAction(latentInfo.CallbackTarget, latentInfo.UUID, new FCustomDelay(delay, latentInfo));
+            cycle = ECustomDelayCycle.First;
         }
     }
 }
