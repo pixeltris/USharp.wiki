@@ -30,6 +30,7 @@ class FCustomDelay : FUSharpLatentAction
     {
         TimeRemaining = duration;
         Cycle = ECustomDelayCycle.First;
+        latent = latentAction;
         callbackTarget = new FWeakObjectPtr(latent.CallbackTargetAddress);
     }
 
@@ -37,7 +38,14 @@ class FCustomDelay : FUSharpLatentAction
     public override void UpdateOperation(FLatentResponse response)
     {
         TimeRemaining -= response.ElapsedTime();
-        response.FinishAndTriggerIf(TimeRemaining <= 0.0f, latent.ExecutionFunction, latent.Linkage, callbackTarget);
+        if (Cycle == ECustomDelayCycle.Final)
+        {
+            response.FinishAndTriggerIf(TimeRemaining <= 0.0f, latent.ExecutionFunction, latent.Linkage, callbackTarget);
+        }
+        else
+        {
+            response.TriggerLink(latent.ExecutionFunction, latent.Linkage, callbackTarget);
+        }
     }
 
     // This will be displayed above the node in Blueprint whilst the action is running
