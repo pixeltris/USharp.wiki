@@ -42,7 +42,7 @@ class FCustomDelay : FUSharpLatentAction
         {
             response.FinishAndTriggerIf(TimeRemaining <= 0.0f, latent.ExecutionFunction, latent.Linkage, callbackTarget);
         }
-        else
+        else if (TimeRemaining <= 0.0f)
         {
             response.TriggerLink(latent.ExecutionFunction, latent.Linkage, callbackTarget);
         }
