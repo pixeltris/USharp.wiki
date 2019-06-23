@@ -1,4 +1,4 @@
-Latent actions can be used to define functions which take an arbitrary amount of time to complete without having to define callback functions in Blueprint (the "Completed" exec pin on the latent function defines the continuation point of execution).
+Latent actions can be used to define functions which take an arbitrary amount of time to complete without having to define callback functions in Blueprint.
 
 _Latent actions were designed to be created in C++ so some classes are manually wrapped to support overriding important functions._
 
