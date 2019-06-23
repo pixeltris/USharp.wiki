@@ -202,7 +202,7 @@ class UTestAsyncAction : UUSharpAsyncActionBase
 }
 ```
 
-This example shows how to combine coroutines with a latent action.
+This example shows how to combine latent actions with coroutines.
 
 ```csharp
 class FTestAsyncDelegate : FMulticastDelegate<FTestAsyncDelegate.Signature>
