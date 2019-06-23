@@ -1,5 +1,7 @@
 Latent actions can be used to define functions which take an arbitrary amount of time to complete without having to define callback functions in Blueprint (the "Completed" exec pin on the latent function defines the continuation point of execution).
 
+_Latent actions were designed to be created in C++ so some classes are manually wrapped to support overriding important functions._
+
 USharp supports 4 versions of latent actions provided by UE4:
 
 - Latent functions (FLatentActionInfo)
@@ -9,9 +11,7 @@ USharp supports 4 versions of latent actions provided by UE4:
 
 ## Latent functions
 
-✔ Can be static or non-static.  
-✔ Can define multiple output execution pins, and are designed in a way that you can invoke the function multiple times until the desired execution path is reached.  
-✘ Requires an update function to be defined which is invoked every tick until the action is complete.  
+This type of latent action can define multiple output execution pins, and keep invoking the action until the desired execution path is reached. One drawback of latent functions is that they require a function to be called every tick until the action is complete.
 
 _Note: There is currently a bug which requires latent functions to have an additional parameter (aside from `FLatentActionInfo`). It will crash without an additional parameter. This crash happens with both C++ and C#._
 
@@ -90,3 +90,117 @@ class AMyActor : AActor
     }
 }
 ```
+
+## UGameplayTask
+
+Each gameplay task is owned by an object (which may also be a task), and can have 1 child task. When a task is ended the chain of child tasks are also ended. You get a reference to your gameplay task in the Blueprint node. Gameplay tasks can optionally tick. One drawback of gameplay tasks is that `UGameplayTasksComponent` must be added to your actor in order to have a context in which to start the task (and as such are mostly limited to use on actors).
+
+The following is a simple task which waits on another task `UGameplayTask_WaitDelay`.
+
+```csharp
+class FSimpleTaskDelegate : FMulticastDelegate<FSimpleTaskDelegate.Signature>
+{
+    public delegate void Signature(int value);
+}
+
+[UClass]
+class UTestTask : UUSharpGameplayTask
+{
+    [UProperty, BlueprintAssignable]
+    public FSimpleTaskDelegate OnFinished { get; set; }
+
+    [UFunction, BlueprintCallable, BlueprintInternalUseOnly]
+    public static UTestTask RunTestTask(IGameplayTaskOwnerInterface taskOwner, float duration, byte priority = 100)
+    {
+        if (taskOwner != null)
+        {
+            UTestTask result = NewObject<UTestTask>();
+            result.InitTask(taskOwner, priority);
+            UGameplayTask_WaitDelay delayTask = UGameplayTask_WaitDelay.TaskWaitDelay(result, duration);
+            delayTask.OnFinish.Bind(result.OnFinish);
+            delayTask.ReadyForActivation();
+        }
+        return null;
+    }
+
+    [UFunction]
+    void OnFinish()
+    {
+        FMessage.Log("OnFinish!");
+        if (OnFinished)
+        {
+            OnFinish.Invoke(100);
+        }
+        EndTask();
+    }
+
+    // Delegates are known to be bound and can be invoked from this point onward.
+    protected override void OnActivate()
+    {
+        base.OnActivate();
+    }
+
+    // The task has ended (EndTask has been called)
+    protected override void OnDestroy(bool ownerFinished)
+    {
+        base.OnDestroy(ownerFinished);
+    }
+}
+```
+
+## UBlueprintAsyncActionBase
+
+This is more of a 'raw' operation without additional helper code to manage the lifetime of the action.
+
+The following example shows an example of an action which in the editor appears as `RunTestAsyncAction` with two output exec pins `OnSuccess` / `OnFailed`. It immediately invokes both of the exec pins with the input integer value as the param.
+
+```csharp
+class FTestAsyncDelegate : FMulticastDelegate<FTestAsyncDelegate.Signature>
+{
+    public delegate void Signature(int value);
+}
+
+[UClass]
+class UTestAsyncAction : UUSharpAsyncActionBase
+{
+    [UProperty, BlueprintAssignable]
+    public FTestAsyncDelegate OnSuccess { get; set; }
+
+    [UProperty, BlueprintAssignable]
+    public FTestAsyncDelegate OnFailed { get; set; }
+
+    private int val;
+
+    [UFunction, BlueprintCallable, BlueprintInternalUseOnly]
+    static UTestAsyncAction RunTestAsyncAction(int value)
+    {
+        UTestAsyncAction action = NewObject<UTestAsyncAction>();
+        action.val = value;
+        return action;
+    }
+
+    // This function is called after the delegates have been set up by Blueprint
+    protected override void OnActivate()
+    {
+        base.OnActivate();
+        if (OnSuccess.IsBound)
+        {
+            OnSuccess.Invoke(val);
+        }
+        if (OnFailed.IsBound)
+        {
+            OnFailed.Invoke(val + 100);
+        }
+    }
+
+    // This can be used to run any code cleanup (this is called when the garbage collector runs)
+    protected override void OnBeginDestroy()
+    {
+        base.OnBeginDestroy();
+    }
+}
+```
+
+## UOnlineBlueprintCallProxyBase
+
+This is essentially identical to UBlueprintAsyncActionBase, but is used solely for online functions. The C# class is called `UUSharpOnlineBlueprintCallProxyBase`.
