@@ -119,6 +119,7 @@ class UTestTask : UUSharpGameplayTask
             UGameplayTask_WaitDelay delayTask = UGameplayTask_WaitDelay.TaskWaitDelay(result, duration);
             delayTask.OnFinish.Bind(result.OnFinish);
             delayTask.ReadyForActivation();
+            return result;
         }
         return null;
     }
@@ -127,9 +128,9 @@ class UTestTask : UUSharpGameplayTask
     void OnFinish()
     {
         FMessage.Log("OnFinish!");
-        if (OnFinished)
+        if (OnFinished.IsBound)
         {
-            OnFinish.Invoke(100);
+            OnFinished.Invoke(100);
         }
         EndTask();
     }
