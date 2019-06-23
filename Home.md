@@ -3,6 +3,7 @@
 - [Actors and components](https://github.com/pixeltris/USharp/wiki/Actors-and-components)
 - [Binding input](https://github.com/pixeltris/USharp/wiki/Actors-and-components#binding-input)
 - [Coroutines](https://github.com/pixeltris/USharp/wiki/Coroutines)
+- [Latent actions](https://github.com/pixeltris/USharp/wiki/Latent-actions)
 - [Static game variables](https://github.com/pixeltris/USharp/wiki/Static-game-variables)
 - [Code reflection (dynamically access Blueprint types)](https://github.com/pixeltris/USharp/wiki/Code-reflection)
 - [Generating wrappers for C++ game code and plugins](https://github.com/pixeltris/USharp/wiki/Generating-wrappers-for-Cpp-game-code)
