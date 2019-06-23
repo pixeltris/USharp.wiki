@@ -216,12 +216,15 @@ class UTestAsyncAction : UUSharpAsyncActionBase
     [UProperty, BlueprintAssignable]
     public FTestAsyncDelegate OnComplete { get; set; }
 
+    // owner is passed in as we need an object with a world in order to start the coroutine
+    private AActor owner;
     private int val;
 
     [UFunction, BlueprintCallable, BlueprintInternalUseOnly]
-    static UTestAsyncAction RunTestAsyncAction(int value)
+    static UTestAsyncAction RunTestAsyncAction(AActor owner, int value)
     {
         UTestAsyncAction action = NewObject<UTestAsyncAction>();
+        action.owner = owner;
         action.val = value;
         return action;
     }
@@ -231,7 +234,12 @@ class UTestAsyncAction : UUSharpAsyncActionBase
     {
         base.OnActivate();
 
-        Coroutine coroutine = StartCoroutine();
+        if (owner == null || owner.IsDestroyed)
+        {
+            return;
+        }
+
+        Coroutine coroutine = StartCoroutine(SimpleCoroutine());
         //coroutine.OnComplete += CoroutineOnComplete;
     }
 
