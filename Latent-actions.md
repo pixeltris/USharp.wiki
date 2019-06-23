@@ -202,6 +202,63 @@ class UTestAsyncAction : UUSharpAsyncActionBase
 }
 ```
 
+This example shows how to combine coroutines with a latent action.
+
+```csharp
+class FTestAsyncDelegate : FMulticastDelegate<FTestAsyncDelegate.Signature>
+{
+    public delegate void Signature(int value);
+}
+
+[UClass]
+class UTestAsyncAction : UUSharpAsyncActionBase
+{
+    [UProperty, BlueprintAssignable]
+    public FTestAsyncDelegate OnComplete { get; set; }
+
+    private int val;
+
+    [UFunction, BlueprintCallable, BlueprintInternalUseOnly]
+    static UTestAsyncAction RunTestAsyncAction(int value)
+    {
+        UTestAsyncAction action = NewObject<UTestAsyncAction>();
+        action.val = value;
+        return action;
+    }
+
+    // This function is called after the delegates have been set up by Blueprint
+    protected override void OnActivate()
+    {
+        base.OnActivate();
+
+        Coroutine coroutine = StartCoroutine();
+        //coroutine.OnComplete += CoroutineOnComplete;
+    }
+
+    // This could be used as an alternative for invoking the OnComplete delegate
+    /*void CoroutineOnComplete(Coroutine coroutine)
+    {
+        if (OnComplete.IsBound)
+        {
+            OnComplete.Invoke(val + 100);
+        }
+    }*/
+
+    System.Collections.IEnumerator SimpleCoroutine()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            yield return Coroutine.WaitForSecondsRealtime(1);
+            FMessage.Log("Step " + (i + 1));
+        }
+        if (OnComplete.IsBound)
+        {
+            OnComplete.Invoke(val + 100);
+        }
+    }
+}
+```
+
 ## UOnlineBlueprintCallProxyBase
 
 This is essentially identical to UBlueprintAsyncActionBase, but is used solely for online functions. The C# class is called `UUSharpOnlineBlueprintCallProxyBase`.
