@@ -239,7 +239,7 @@ class UTestAsyncAction : UUSharpAsyncActionBase
             return;
         }
 
-        Coroutine coroutine = StartCoroutine(SimpleCoroutine());
+        Coroutine coroutine = owner.StartCoroutine(SimpleCoroutine());
         //coroutine.OnComplete += CoroutineOnComplete;
     }
 
